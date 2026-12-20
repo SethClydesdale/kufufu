@@ -1,0 +1,263 @@
+/* FONTS */
+@font-face {
+  font-family:'NotoSansWeb';
+  src:local("Noto Sans"),
+      url('fonts/NotoSans.ttf') format('truetype');
+  font-style:normal;
+  font-display:swap;
+  ascent-override:100%;
+}
+
+@font-face {
+  font-family:'FontAwesomeWeb';
+  src:url('fonts/fontawesome-webfont.eot?v=4.7.0');
+  src:url('fonts/fontawesome-webfont.eot?#iefix&v=4.7.0') format('embedded-opentype'), 
+      url('fonts/fontawesome-webfont.woff2?v=4.7.0') format('woff2'), 
+      url('fonts/fontawesome-webfont.woff?v=4.7.0') format('woff'), 
+      url('fonts/fontawesome-webfont.ttf?v=4.7.0') format('truetype'), 
+      url('fonts/fontawesome-webfont.svg?v=4.7.0#fontawesomeregular') format('svg');
+  font-weight:normal;
+  font-style:normal;
+}
+
+@font-face {
+  font-family:'FontAwesomeBrands';
+  src:url('fonts/fa-brands.woff2?v=4.7.0') format('woff2'), 
+      url('fonts/fa-brands.ttf?v=4.7.0') format('truetype'), 
+  font-weight:normal;
+  font-style:normal;
+}
+
+.fa {
+  display:inline-block;
+  font:normal normal normal 14px/1 FontAwesomeWeb, FontAwesomeBrands, FontAwesome;
+  font-size:inherit;
+  text-rendering:auto;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ANIMATION */
+@keyframes jump {
+  0% {
+    top:0px;
+  }
+  
+  25% {
+    top:15px;
+  }
+  
+  50% {
+    top:0px;
+  }
+  
+  75% {
+    top:-15px;
+  }
+  
+  100% {
+    top:0px;
+  }
+}
+
+@keyframes shake {
+  0% {
+    -webkit-transform:translate3d(0, 0, 0);
+            transform:translate3d(0, 0, 0)
+  }
+  
+  25% {
+    -webkit-transform:translate3d(15px, 0, 0);
+            transform:translate3d(15px, 0, 0)
+  }
+  
+  50% {
+    -webkit-transform:translate3d(0, 0, 0);
+            transform:translate3d(0, 0, 0)
+  }
+  
+  75% {
+    -webkit-transform:translate3d(-15px, 0, 0);
+            transform:translate3d(-15px, 0, 0)
+  }
+  
+  100% {
+    -webkit-transform:translate3d(0, 0, 0);
+            transform:translate3d(0, 0, 0)
+  }
+}
+
+@keyframes rage1 {
+  0% {
+    top:0px;
+  }
+  
+  25% {
+    top:5px;
+  }
+  
+  50% {
+    top:0px;
+  }
+  
+  75% {
+    top:-5px;
+  }
+  
+  100% {
+    top:0px;
+  }
+}
+
+@keyframes rage2 {
+  0% {
+    left:0px;
+  }
+  
+  25% {
+    left:5px;
+  }
+  
+  50% {
+    left:0px;
+  }
+  
+  75% {
+    left:-5px;
+  }
+  
+  100% {
+    left:0px;
+  }
+}
+
+@keyframes pulse {
+  0% { transform:scale(1.0) rotate(0deg) }
+  25% { transform:scale(1.3) rotate(10deg) }
+  50% { transform:scale(1.0) rotate(0deg) }
+  75% { transform:scale(1.3) rotate(-10deg) }
+  100% { transform:scale(1.0) rotate(0deg) }
+}
+
+.jump {
+  animation:jump 300ms ease-in-out;
+}
+
+.shake {
+  animation:shake 200ms linear;
+}
+
+.rage1 {
+  animation:rage1 200ms ease-in-out 5;
+}
+
+.rage2 {
+  animation:rage2 200ms ease-in-out 7;
+}
+
+/* page styles */
+body {
+  color:#333;
+  background-color:#FFF;
+  background-position:center;
+  background-size:cover;
+  font-size:16px;
+  font-family:"NotoSansWeb", "Noto Sans", Helvetica, Arial, sans-serif;
+  padding:0;
+  margin:0;
+  display:flex;
+  position:relative;
+  min-height:100vh;
+  flex-direction:column;
+}
+
+.intro:after {
+  content:"Poke the brat!";
+  color:#FD0;
+  font-size:20px;
+  font-weight:bold;
+  position:absolute;
+  top:100px;
+  left:0;
+  right:0;
+  text-shadow:
+   -1px -1px 0 #000,  
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+     1px 1px 0 #000,
+     0px 2px 3px rgba(0, 0, 0, 0.7),
+     0 0 5px #FD0;
+  animation:pulse 2500ms linear infinite;
+}
+
+
+
+#student {
+  text-align:center;
+  position:fixed;
+  display:flex;
+  align-items:self-end;
+  top:0;
+  left:0;
+  height:100%;
+  height:100vh;
+  height:100dvh;
+  width:100%;
+  width:100vw;
+  width:100dvw;
+  z-index:1;
+}
+
+#sprite-box {
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:100%;
+}
+
+#sprite {
+  display:inline-block;
+  height:100%;
+  max-width:100%;
+  object-fit:contain;
+  object-position:bottom center;
+  position:relative;
+  margin-top:100px;
+  cursor:pointer;
+}
+
+@media (max-width:551px) {
+  #sprite {
+    transform:scale(1.25);
+    transform-origin:bottom center;
+  }
+}
+
+@media (max-width:451px) {
+  #sprite {
+    transform:scale(1.50);
+    transform-origin:bottom center;
+  }
+}
+
+@media (max-width:351px) {
+  #sprite {
+    transform:scale(1.75);
+    transform-origin:bottom center;
+  }
+}
+
+@media (max-width:301px) {
+  #sprite {
+    transform:scale(2.0);
+    transform-origin:bottom center;
+  }
+}
+
+@media (max-width:251px) {
+  #sprite {
+    transform:scale(2.50);
+    transform-origin:bottom center;
+  }
+}
