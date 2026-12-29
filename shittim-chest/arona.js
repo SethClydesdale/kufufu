@@ -42,7 +42,22 @@
         }
       }
       
-      // attach events to elements necessary for functionality
+      // build the student selector
+      var selector = document.getElementById('selector'),
+          list = '',
+          sensei;
+      
+      for (sensei in students) {
+        list += '<button '+
+          'class="student_' + sensei + '" '+
+          'onclick="Arona.select(\'' + sensei + '\')" '+
+          'style="background-image:url(\'shittim-chest/images/sprites/' + sensei + '_1.webp\')"'+
+        '></button>';
+      }
+      
+      selector.innerHTML = '<div id="selector-box"><div id="selector-scroll">' + list + '</div></div>';
+      
+      // event handlers for various elements
       Arona.cache.sprite.onclick = function () {
         Arona.poke();
       };
