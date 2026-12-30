@@ -1,14 +1,6 @@
 (function (window, document) {
   'use strict';
   
-  // Global used for telling if the site is being used offline with MS Edge (pre-chromium).
-  // Helps prevent "unspecified errors" caused by checking for the existence of localStorage support offline.
-  window.offlineEdge = window.location.protocol == 'file:' && /Edge/.test(navigator.userAgent);
-  
-  // Global used for checking localStorage support (ex: storageOK && localStorage.myStorageItem)
-  // prevents long winded conditions everytime we want to use storage
-  window.storageOK = navigator.cookieEnabled && !offlineEdge && window.localStorage ? true : false;
-  
   // locates and returns our current page path
   window.getPaths = function () {
     var path = window.location.pathname;
@@ -23,6 +15,16 @@
   
   // Arona helps handle all our functionality!
   window.Arona = {
+    // selected student
+    selected : 'mutsuki',
+    
+    // cached data
+    cache : {
+      sprite : document.getElementById('sprite'),
+      caption : document.getElementById('caption'),
+      voice : document.getElementById('voice'),
+      intro : document.querySelector('.intro')
+    },
     
     // initial functions for page load
     kidou : function () {
@@ -49,7 +51,7 @@
       
       for (sensei in students) {
         list += '<button '+
-          'class="student_' + sensei + '" '+
+          'class="student_' + sensei + (Arona.selected == sensei ? ' selected' : '') + '" '+
           'onclick="Arona.select(\'' + sensei + '\')" '+
           'style="background-image:url(\'shittim-chest/images/sprites/' + sensei + '_1.webp\')"'+
         '></button>';
@@ -57,36 +59,91 @@
       
       selector.innerHTML = '<div id="selector-box"><div id="selector-scroll">' + list + '</div></div>';
       
-      // event handlers for various elements
+      // event handlers for poking
       Arona.cache.sprite.onclick = function () {
         Arona.poke();
       };
+      
+      Arona.cache.sprite.onkeyup = function (e) {
+        if (e.key == 'Enter' || e.key == ' ') {
+          Arona.poke();
+        }
+      };
+    },
+    
+    // selects the specified student and displays them in the document for poking
+    select : function (student) {
+      // clear existing animation timers and classes
+      Arona.clearAnimations();
+      
+      // set the selected student
+      student = student || 'mutsuki';
+      Arona.selected = student;
+      
+      // highlight the selected student in the selector
+      var selected = document.querySelector('.selected');
+      if (selected) selected.className = selected.className.replace('selected', '');
+      document.querySelector('.student_' + student).className += ' selected';
+      
+      // change sprite and other assets to match the selected student
+      document.body.style.backgroundImage = 'url(shittim-chest/images/backgrounds/' + students[student].background + '.webp)';
+      Arona.expression(1);
+      Arona.cache.caption.innerHTML = students[student].caption;
+      Arona.cache.voice.innerHTML =
+        '<source src="shittim-chest/audio/mp3/' + student + '.mp3" type="audio/mpeg">'+
+        '<source src="shittim-chest/audio/ogg/' + student + '.ogg" type="audio/ogg">';
+      Arona.cache.voice.load();
+      
+      // remove intro texts
+      Arona.removeIntro();
     },
     
     // pokes the selected character and plays audio
     poke : function () {
-      if (window.revertDefault) {
-        clearTimeout(window.revertDefault);
-        delete window.revertDefault;
-      }
-      
-      Arona.cache.sprite.className = ''; // reset class so new animation plays
+      var student = students[Arona.selected];
+      Arona.clearAnimations(); // reset class so new animation plays
       
       // play animation after slight delay
-      setTimeout(function () {
-        Arona.cache.sprite.className = 'jump';
+      Arona.animate(function () {
         Arona.expression(2);
         Arona.cache.voice.load();
         Arona.cache.voice.play();
         
+        if (student.customAnimation) {
+          student.customAnimation();
+        } else {
+          Arona.playAnimation('jump');
+        }
+        
         // revert to default expression
-        window.revertDefault = setTimeout(function () {
+        Arona.animate(function () {
           Arona.expression(1);
-        }, 1000);
+        }, student.duration || 1000);
       }, 100);
       
       // TODO: change sprite and animate
       Arona.removeIntro();
+    },
+    
+    // handles animation timeouts with a unique index that can be cleared
+    animations : [],
+    animate : function (callback, duration) {
+      var timer = setTimeout(function () {
+        var index = Arona.animations.indexOf(timer);
+        if (index !== -1) Arona.animations.splice(index, 1);
+        callback();
+      }, duration);
+
+      Arona.animations.push(timer);
+    },
+    
+    // clears existing animations
+    clearAnimations : function () {
+      Arona.playAnimation(''); // reset class animations
+      
+      while (Arona.animations.length) {
+        clearTimeout(Arona.animations.pop());
+      }
     },
     
     // removes the intro texts
@@ -97,16 +154,17 @@
       }
     },
     
-    // selected student
-    selected : 'mutsuki',
-    
-    
-    // cached data
-    cache : {
-      sprite : document.getElementById('sprite'),
-      caption : document.getElementById('caption'),
-      voice : document.getElementById('voice'),
-      intro : document.querySelector('.intro')
+    // basically just a class setter for CSS animations
+    // you can optionally add a delay for the class change which runs it through Arona.animate
+    playAnimation : function (name, delay) {
+      if (delay) {
+        Arona.animate(function () {
+          Arona.playAnimation(name);
+        }, delay);
+        
+      } else {
+        Arona.cache.sprite.className = name;
+      }
     },
     
     // changes the character's expression

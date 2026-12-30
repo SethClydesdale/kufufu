@@ -139,6 +139,7 @@
   100% { transform:scale(1.0) rotate(0deg) }
 }
 
+/* sprite animations */
 .jump {
   animation:jump 300ms ease-in-out;
 }
@@ -147,11 +148,11 @@
   animation:shake 200ms linear;
 }
 
-.rage1 {
+.rapid-shake {
   animation:rage1 200ms ease-in-out 5;
 }
 
-.rage2 {
+.rapid-shake2 {
   animation:rage2 200ms ease-in-out 7;
 }
 
@@ -221,7 +222,8 @@ body {
   object-fit:contain;
   object-position:bottom center;
   position:relative;
-  transform:translateY(120px);
+  margin-top:130px;
+  outline:none;
   cursor:pointer;
 }
 
@@ -283,13 +285,21 @@ body {
   box-sizing:border-box;
   cursor:pointer;
   position:relative;
+  outline:none;
   transition:250ms;
 }
 
-#selector button:hover {
+#selector button:hover,
+#selector button:focus,
+#selector button.selected {
   background-color:#FF6;
   background-color:rgba(255, 255, 0, 0.50);
   transform:scale(1.15);
+}
+
+#selector button:focus {
+  border-color:#FF6;
+  z-index:1;
 }
 
 #selector button:last-child {

@@ -3,8 +3,10 @@ window.students = {
   'STUDENT_NAME' : { // must be lowercase and the same as the audio file name and sprite name
     background : 'BACKGROUND_NAME', // name of a background image file in our backgrounds folder
     caption : 'TEXT', // caption shown when the audio plays
-    // [optional] plays an animation at 1s, 2s, etc. of the audio file 'TIMESTAMP|ANIMATION_NAME', ANIMATION_NAME is a CSS class
-    // animate : ['1000|jump', '2000|shake', '3000|jump']
+    duration : NUMBER // how long (in ms) the expression change/caption should last; defaults to 1000ms(=1s)
+    customAnimation : FUNC, // function for handling custom animation
+      // Arona.playAnimation('CLASS', DELAY); can be used to play CSS animations located in plana.css (see "sprite animations")
+      // CLASS is a classname and DELAY is an optional number in ms that delays the next animation (see momoi for an example)
   },
   */
   
@@ -20,7 +22,8 @@ window.students = {
   
   'arona' : {
     background : 'arona_room',
-    caption : 'Ehehe...'
+    caption : 'Ehehe...',
+    duration : 1600
   },
   
   'haruka' : {
@@ -40,7 +43,12 @@ window.students = {
   
   'izuna' : {
     background : 'hyakkiyako',
-    caption : "Nin nin!"
+    caption : "Nin nin!",
+    customAnimation : function () {
+      Arona.playAnimation('jump');
+      Arona.playAnimation('', 150); // clears animation for reapplication
+      Arona.playAnimation('jump', 300);
+    }
   },
   
   'kanoe' : {
@@ -55,12 +63,16 @@ window.students = {
   
   'koyuki' : {
     background : 'koyuki_prison',
-    caption : 'Nihahaha!'
+    caption : 'Nihahaha!',
+    duration : 1300
   },
   
   'michiru' : {
     background : 'hyakkiyako',
-    caption : 'SHUBABABA!'
+    caption : 'SHUBABABA!',
+    customAnimation : function () {
+      Arona.playAnimation('rapid-shake');
+    }
   },
   
   'mika' : {
@@ -70,12 +82,18 @@ window.students = {
   
   'miyu' : {
     background : 'srt_camp',
-    caption : '???'
+    caption : '???',
+    duration : 1100
   },
   
   'momoi' : {
     background : 'gdd',
-    caption : 'Kuyashi!'
+    caption : 'Kuyashi!',
+    duration : 3000,
+    customAnimation : function () {
+      Arona.playAnimation('rapid-shake');
+      Arona.playAnimation('rapid-shake2', 1500);
+    }
   },
   
   'mutsuki' : {
