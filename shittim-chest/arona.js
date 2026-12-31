@@ -55,6 +55,16 @@
           'onclick="Arona.select(\'' + sensei + '\')" '+
           'style="background-image:url(\'shittim-chest/images/sprites/' + sensei + '_1.webp\')"'+
         '></button>';
+        
+        // add button to the GitHub repo next to Mutsuki
+        if (sensei == 'mutsuki') {
+          list += '<button '+
+            'class="github" '+
+            'onclick="Arona.openGitHub()" '+
+            'style="background-image:url(\'shittim-chest/images/sprites/github.webp\')"'+
+            'title="View code on GitHub"'+
+          '></button>';
+        }
       }
       
       selector.innerHTML = '<div id="selector-box"><div id="selector-scroll">' + list + '</div></div>';
@@ -69,6 +79,9 @@
           Arona.poke();
         }
       };
+      
+      // scroll to Mutsuki
+      Arona.scrollToSelected();
     },
     
     // selects the specified student and displays them in the document for poking
@@ -84,10 +97,12 @@
       var selected = document.querySelector('.selected');
       if (selected) selected.className = selected.className.replace('selected', '');
       document.querySelector('.student_' + student).className += ' selected';
+      Arona.scrollToSelected();
       
       // change sprite and other assets to match the selected student
       document.body.style.backgroundImage = 'url(shittim-chest/images/backgrounds/' + students[student].background + '.webp)';
       Arona.expression(1);
+      Arona.setOffset(students[student].offset);
       Arona.cache.caption.innerHTML = students[student].caption;
       Arona.cache.voice.innerHTML =
         '<source src="shittim-chest/audio/mp3/' + student + '.mp3" type="audio/mpeg">'+
@@ -96,6 +111,14 @@
       
       // remove intro texts
       Arona.removeIntro();
+    },
+    
+    // scrolls to the selected student in the student selector
+    scrollToSelected : function () {
+      var selector = document.getElementById('selector-scroll'),
+          selected = document.querySelector('.selected');
+
+      if (selector && selected) selector.scrollLeft = selected.offsetLeft - ((selector.clientWidth - selected.offsetWidth) / 2);
     },
     
     // pokes the selected character and plays audio
@@ -170,6 +193,11 @@
     // changes the character's expression
     expression : function (id) {
       Arona.cache.sprite.src = getPaths() + 'shittim-chest/images/sprites/' + Arona.selected + '_' + id + '.webp';
+    },
+    
+    setOffset : function (offset) {
+      offset = offset || 0;
+      Arona.cache.sprite.style.translate = offset.toString() + '% 0';
     }
   };
   

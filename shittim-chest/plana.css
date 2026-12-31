@@ -170,6 +170,7 @@ body {
   position:relative;
   min-height:100vh;
   flex-direction:column;
+  overflow:hidden;
 }
 
 .intro:after {
@@ -178,7 +179,7 @@ body {
   font-size:20px;
   font-weight:bold;
   position:absolute;
-  top:140px;
+  top:0;
   left:0;
   right:0;
   text-shadow:
@@ -211,22 +212,25 @@ body {
   position:absolute;
   left:0;
   right:0;
-  bottom:0;
-  height:100%;
+  top:130px;
+  bottom:-130px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
 }
 
 #sprite {
-  display:inline-block;
+  display:block;
+  flex:0 0 auto;
+  width:auto;
   height:100%;
-  max-width:100%;
+  max-width:none;
   object-fit:contain;
   object-position:bottom center;
   position:relative;
-  margin-top:130px;
   outline:none;
   cursor:pointer;
 }
-
 
 /* student selector */
 #selector {display:none;/*temp*/
@@ -306,6 +310,103 @@ body {
   margin-right:0px;
 }
 
+/* selector avatar adjustments */
+#selector .student_aoba {
+  background-position:55% 10%;
+  background-size:250%;
+}
+
+#selector .student_aris {
+  background-position:51% 8%;
+  background-size:450%;
+}
+
+#selector .student_arona {
+  background-position:53% 10%;
+  background-size:210%;
+}
+
+#selector .student_haruka {
+  background-position:62% 12%;
+  background-size:200%;
+}
+
+#selector .student_hikari {
+  background-position:58% 12%;
+  background-size:225%;
+}
+
+#selector .student_hoshino {
+  background-position:52% 10%;
+  background-size:300%;
+}
+
+#selector .student_izuna {
+  background-position:55% 9%;
+  background-size:300%;
+}
+
+#selector .student_kanoe {
+  background-position:50% 10%;
+  background-size:200%;
+}
+
+#selector .student_kei {
+  background-position:27% 9%;
+  background-size:550%;
+}
+
+#selector .student_koyuki {
+  background-position:71% 8%;
+  background-size:450%;
+}
+
+#selector .student_michiru {
+  background-position:57% 10%;
+  background-size:380%;
+}
+
+#selector .student_mika {
+  background-position:60% 15%;
+  background-size:380%;
+}
+
+#selector .student_miyu {
+  background-position:27% 11%;
+  background-size:300%;
+}
+
+#selector .student_momoi {
+  background-position:71% 11%;
+  background-size:450%;
+}
+
+#selector .student_mutsuki {
+  background-position:43% 21%;
+  background-size:450%;
+}
+
+#selector .student_nozomi {
+  background-position:48% 13%;
+  background-size:300%;
+}
+
+#selector .student_reisa {
+  background-position:41% 10%;
+  background-size:300%;
+}
+
+#selector .student_shiroko {
+  background-position:58% 9%;
+  background-size:300%;
+}
+
+#selector .student_yukari {
+  background-position:43% 11%;
+  background-size:700%;
+}
+
+
 /* scrollbar */
 ::-webkit-scrollbar {
   width:10px;
@@ -349,41 +450,4 @@ body::-webkit-scrollbar-button:single-button:horizontal:increment { background-p
 }
 ::-webkit-scrollbar-thumb:active, ::-webkit-scrollbar-button:active {
   background-color:#FF6;
-}
-
-
-/* responsiveness */
-@media (max-width:551px) {
-  #sprite {
-    transform:scale(1.25);
-    transform-origin:bottom center;
-  }
-}
-
-@media (max-width:451px) {
-  #sprite {
-    transform:scale(1.50);
-    transform-origin:bottom center;
-  }
-}
-
-@media (max-width:351px) {
-  #sprite {
-    transform:scale(1.75);
-    transform-origin:bottom center;
-  }
-}
-
-@media (max-width:301px) {
-  #sprite {
-    transform:scale(2.0);
-    transform-origin:bottom center;
-  }
-}
-
-@media (max-width:251px) {
-  #sprite {
-    transform:scale(2.50);
-    transform-origin:bottom center;
-  }
 }
