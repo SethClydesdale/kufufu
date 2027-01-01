@@ -21,6 +21,8 @@
     // cached data
     cache : {
       sprite : document.getElementById('sprite'),
+      preload : document.getElementById('sprite_preload'),
+      captionBox : document.getElementById('caption-box'),
       caption : document.getElementById('caption'),
       voice : document.getElementById('voice'),
       intro : document.querySelector('.intro')
@@ -61,7 +63,7 @@
           list += '<button '+
             'class="github" '+
             'onclick="Arona.openGitHub()" '+
-            'style="background-image:url(\'shittim-chest/images/sprites/github.webp\')"'+
+            'style="background-image:url(\'shittim-chest/images/github.webp\')"'+
             'title="View code on GitHub"'+
           '></button>';
         }
@@ -80,8 +82,15 @@
         }
       };
       
+      // restore user's selection
+      if (window.localStorage && localStorage.selected_student && localStorage.selected_student != 'mutsuki') {
+        Arona.select(localStorage.selected_student);
+      }
+      
       // scroll to Mutsuki
-      Arona.scrollToSelected();
+      else {
+        Arona.scrollToSelected();
+      }
     },
     
     // selects the specified student and displays them in the document for poking
@@ -101,9 +110,10 @@
       
       // change sprite and other assets to match the selected student
       document.body.style.backgroundImage = 'url(shittim-chest/images/backgrounds/' + students[student].background + '.webp)';
-      Arona.expression(1);
+      Arona.expression(1, true);
       Arona.setOffset(students[student].offset);
       Arona.cache.caption.innerHTML = students[student].caption;
+      Arona.cache.captionBox.className = 'hidden';
       Arona.cache.voice.innerHTML =
         '<source src="shittim-chest/audio/mp3/' + student + '.mp3" type="audio/mpeg">'+
         '<source src="shittim-chest/audio/ogg/' + student + '.ogg" type="audio/ogg">';
@@ -111,6 +121,11 @@
       
       // remove intro texts
       Arona.removeIntro();
+      
+      // remember user's selection
+      if (window.localStorage) {
+        localStorage.selected_student = Arona.selected;
+      }
     },
     
     // scrolls to the selected student in the student selector
@@ -126,6 +141,9 @@
       var student = students[Arona.selected];
       Arona.clearAnimations(); // reset class so new animation plays
       
+      // show the caption
+      Arona.cache.captionBox.className = '';
+      
       // play animation after slight delay
       Arona.animate(function () {
         Arona.expression(2);
@@ -138,13 +156,13 @@
           Arona.playAnimation('jump');
         }
         
-        // revert to default expression
+        // revert to default expression and hide the caption
         Arona.animate(function () {
           Arona.expression(1);
+          Arona.cache.captionBox.className = 'hidden';
         }, student.duration || 1000);
       }, 100);
       
-      // TODO: change sprite and animate
       Arona.removeIntro();
     },
     
@@ -191,13 +209,34 @@
     },
     
     // changes the character's expression
-    expression : function (id) {
+    expression : function (id, preload) {
       Arona.cache.sprite.src = getPaths() + 'shittim-chest/images/sprites/' + Arona.selected + '_' + id + '.webp';
+      
+      if (preload) {
+        Arona.cache.preload.innerHTML = '<img src="shittim-chest/images/sprites/' + Arona.selected + '_2.webp">';
+      }
     },
     
+    // sets an offset for sprites so off-center sprites can be adjusted
     setOffset : function (offset) {
       offset = offset || 0;
       Arona.cache.sprite.style.translate = offset.toString() + '% 0';
+    },
+    
+    // opens the GitHub repo
+    openGitHub : function () {
+      var github = document.getElementById('github');
+      
+      if (!github) {
+        var a = document.createElement('A');
+        a.id = 'github';
+        a.target = '_blank';
+        a.href = 'https://github.com/SethClydesdale/kufufu';
+        document.body.appendChild(a);
+        github = a;
+      }
+      
+      github.click();
     }
   };
   

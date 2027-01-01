@@ -14,30 +14,53 @@ window.students = {
   'aoba' : {
     background : 'ccc',
     caption : 'desukedo',
-    offset : -1
+    duration : 1100,
+    offset : -1,
+    customAnimation : function () {
+      Arona.playAnimation('shake2');
+    }
   },
   
   'aris' : {
     background : 'gdd',
     caption : 'Pan-paka-paaaan!',
-    offset : -1
+    duration : 1500,
+    offset : -1,
+    customAnimation : function () {
+      Arona.playAnimation('jump');
+      Arona.playAnimation('rapid-shake', 500);
+    }
   },
   
   'arona' : {
     background : 'arona_room',
-    caption : 'Ehehe...',
-    duration : 1600
+    caption : 'Ehehehehe...',
+    duration : 3000
   },
   
   'haruka' : {
     background : 'ps68',
-    caption : "I'm sorry!"
+    caption : "I'm sorry! I'm sorry!",
+    duration : 1700,
+    customAnimation : function () {
+      Arona.playAnimation('rapid-shake2');
+    }
   },
   
   'hikari' : {
     background : 'ccc',
-    caption : "???",
-    offset : -3
+    caption : "Shushupopooo",
+    duration : 2000,
+    offset : -3,
+    customAnimation : function () {
+      Arona.playAnimation('jump');
+      Arona.playAnimation('', 200);
+      Arona.playAnimation('jump', 400);
+      Arona.playAnimation('', 600);
+      Arona.playAnimation('jump', 800);
+      Arona.playAnimation('', 1000);
+      Arona.playAnimation('jump', 1200);
+    }
   },
   
   'hoshino' : {
@@ -58,13 +81,41 @@ window.students = {
   
   'kanoe' : {
     background : 'occult_club',
-    caption : 'Ihee!'
+    caption : 'Ehee!'
   },
   
   'kei' : {
     background : 'gdd',
-    caption : 'Geez!',
-    offset : 18
+    caption : 'Ugh, seriously!',
+    duration : 1500,
+    offset : 18,
+    customAnimation : function () {
+      Arona.playAnimation('shake2');
+      Arona.playAnimation('', 250);
+      Arona.playAnimation('shake2', 500);
+    }
+  },
+  
+  'kisaki' : {
+    background : 'shanhaijing',
+    caption : "Hi, Sensei! It's Kiki!",
+    duration : 2500,
+    customAnimation : function () {
+      Arona.playAnimation('jump');
+      Arona.playAnimation('', 1000);
+      Arona.playAnimation('jump', 1800);
+    }
+  },
+  
+  'koharu' : {
+    background : 'trinity',
+    caption : 'No lewdness allowed! Death penalty!!',
+    duration : 2200,
+    offset : 2,
+    customAnimation : function () {
+      Arona.playAnimation('jump');
+      Arona.playAnimation('shake2', 1500);
+    }
   },
   
   'koyuki' : {
@@ -76,7 +127,7 @@ window.students = {
   
   'michiru' : {
     background : 'hyakkiyako',
-    caption : 'SHUBABABA!',
+    caption : 'Shubabababa!',
     offset : -3,
     customAnimation : function () {
       Arona.playAnimation('rapid-shake');
@@ -85,20 +136,23 @@ window.students = {
   
   'mika' : {
     background : 'tea_party',
-    caption : 'OKAAAY! XD',
+    caption : 'OK! ☆',
     offset : -8
   },
   
   'miyu' : {
     background : 'srt_camp',
-    caption : '???',
+    caption : 'Eeeeeep',
     duration : 1100,
-    offset : 16
+    offset : 16,
+    customAnimation : function () {
+      Arona.playAnimation('shake2');
+    }
   },
   
   'momoi' : {
     background : 'gdd',
-    caption : 'Kuyashi!',
+    caption : 'Frustrated... I\'m so frustrated!',
     duration : 3000,
     offset : -16,
     customAnimation : function () {
@@ -109,7 +163,7 @@ window.students = {
   
   'mutsuki' : {
     background : 'ps68',
-    caption : 'Kufufu',
+    caption : 'Kufufu~',
     offset : 5
   },
   
@@ -121,12 +175,22 @@ window.students = {
   
   'nozomi' : {
     background : 'ccc',
-    caption : 'Pyahaha!'
+    caption : 'Pyahaha!',
+    customAnimation : function () {
+      Arona.playAnimation('rapid-shake');
+    }
   },
   
   'reisa' : {
     background : 'trinity',
-    caption : '???'
+    caption : 'Twinkle! Bang! Bam-bam-bam!',
+    duration : 3200,
+    customAnimation : function () {
+      Arona.playAnimation('jump');
+      Arona.playAnimation('', 500);
+      Arona.playAnimation('jump', 1000);
+      Arona.playAnimation('rapid-shake', 2000);
+    }
   },
   
   'shiroko' : {
